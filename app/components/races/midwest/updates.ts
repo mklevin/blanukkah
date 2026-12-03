@@ -1,4 +1,4 @@
-import { Daisy, Molly, Thor } from "../../data/authors";
+import { Daisy, Madison, Molly, Thor } from "../../data/authors";
 
 export const updates = [
   {
@@ -6,6 +6,9 @@ export const updates = [
     A refusal to be daunted by an eight-hour drive? An unshakeable belief that the St. Louis arch
     controls the weather? Voters must answer these questions and more this election season.`,
     author: Daisy
+  }, {
+    text: "I'll be honest, I'm not really familiar with either of these candidates. Are they from Illinois?",
+    author: Madison
   }, {
     text: "Reusable cups? I just don't think that trees would be quite so choppable if man was meant to reduce, reuse, or recycle.",
     author: Molly

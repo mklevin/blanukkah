@@ -376,15 +376,15 @@ h2 .trademark {
 }
 
 .senatorials p {
-    padding-top: 0.3em;
+    padding-top: 0.4em;
 }
 
 .individual-race {
     margin-bottom: 1em;
 }
 
-.individual-race .author,
-.individual-race .job {
+.individual-race .author p {
+    padding-top: 0;
     font-size: 0.8em;
 }
 

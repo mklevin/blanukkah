@@ -1,4 +1,4 @@
-import { Fabio, Nera, Zoro } from "../../data/authors";
+import { Calvin, Fabio, Nera, Zoro } from "../../data/authors";
 
 export const updates = [
   {
@@ -6,6 +6,9 @@ export const updates = [
     Tchaikovsky stronghold ? Will Claire North manage to crack
     the Waffle House demographic? You know the saying: so goes North Carolina, so goes the Hanukkah list.`,
     author: Fabio
+  }, {
+    text: "Sorry, sentient spiders are outside my area of expertise. Call me when a sentient housefly is on the ballot.",
+    author: Calvin
   }, {
     text: "If the market forces that be demand more senators who are also books about sentient spiders, who am I to vote otherwise?",
     author: Zoro

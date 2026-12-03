@@ -1,4 +1,4 @@
-import { Brie, KitKat, Zoidberg } from "../../data/authors";
+import { Brie, KitKat, SiuMai, Zoidberg } from "../../data/authors";
 
 export const updates = [
   {
@@ -11,6 +11,10 @@ export const updates = [
     text: `I really enjoyed the Ocarina of Time remake, but I'm a bit disappointed that they cut
       the level where Link goes to a measles party.`,
     author: Zoidberg
+  }, 
+  {
+    text: "My attorneys have advised me not to comment on this or any other ongoing geopolitical conflicts.",
+    author: SiuMai
   }, {
     text: `Donkey Kong is living proof that the regulatory state is the only thing standing between us and a free-market utopia.`,
     author: KitKat

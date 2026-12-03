@@ -34,7 +34,7 @@ export default function LatestUpdates({
             >
 
               {message.author && (
-                <div className="mt-4 flex items-center gap-3">
+                <div className="author mt-4 flex items-center gap-3">
                   <img
                     src={message.author.image}
                     alt={message.author.name}
@@ -42,7 +42,7 @@ export default function LatestUpdates({
                   />
 
                   <div className="min-w-0">
-                    <p className="author text-sm font-semibold">
+                    <p className="text-sm font-semibold">
                       {message.author.name}
                     </p>
                     <p className="job text-xs text-gray-500">
