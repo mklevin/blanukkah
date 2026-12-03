@@ -6,13 +6,13 @@ const PAGE_HEIGHTS = {
   mobile: [
     3550, // intro
     1300, // senate election
-    1130, // demographics
+    1380, // demographics
     600,  // confirmation
   ],
   desktop: [
     3050, // intro
     920,  // senate election
-    900,  // demographics
+    1500,  // demographics
     550,  // confirmation
   ],
 };
