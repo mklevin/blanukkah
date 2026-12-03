@@ -26,7 +26,7 @@ function formatLastUpdated(timestamp: string): string {
   const formatted = formatInTimeZone(
     easternDate,
     browserTimeZone,
-    "MMM dd h:mma"
+    "MMM d h:mma"
   );
 
   const timezoneLabels: Record<string, string> = {
