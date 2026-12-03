@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useElectionData } from "@/app/components/data/election-data-provider";
 import type { CensusRegion } from "@/app/lib/constants/geography";
+import pluralize from "pluralize";
 
 type VoteShareGaugeProps = {
   region: CensusRegion;
@@ -112,13 +113,13 @@ export default function VoteShareGauge({
       ? OPTION_A_COLOR
       : OPTION_B_COLOR;
 
+  const leaderName = isOptionALeading ? optionAName : optionBName;
+  const leadsText = pluralize.isPlural(leaderName) ? "lead" : "leads";
+
   const resultCaption = caption ?? (
     isTossup
       ? "It's a toss-up"
-      : isOptionALeading
-        ? `${optionAName} leads`
-        : `${optionBName} leads`
-  );
+      : `${leaderName} ${leadsText}`);
 
   useEffect(() => {
     const needle = needleRef.current;
