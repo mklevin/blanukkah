@@ -6,17 +6,29 @@ import MidwestRace from "@/app/components/races/midwest/midwest";
 import SouthRace from "@/app/components/races/south/south";
 import WestRace from "@/app/components/races/west/west";
 import Link from "next/link";
+import { IsLive } from "./components/data/isLive";
+
+const LiveSubtitle = (
+  <div className="subtext">
+    Polls close Dec 11th! Use the Meneedle<span className="trademark">®</span> to keep tabs on the vote, or the map to dig into results by region.
+          Tap the button at the top of the page to cast your vote!
+  </div>
+);
+
+const EndedSubtitle = (
+  <div className="subtext">
+    Thanks for voting, and congratulations to President-elect Scottish sweater! Use the Meneedle<span className="trademark">®</span> and our infographics
+    below for more details on how the final vote broke down.
+  </div>
+)
 
 export default function Home() {
   return (
     <div className="results">
       <div id="presidential">
-        <LiveIndicator />
+        <LiveIndicator isLive={IsLive} />
         <h1>Hanukkah List Presidential Election</h1>
-        <div className="subtext">
-          Polls close Dec 11th! Use the Meneedle<span className="trademark">®</span> to keep tabs on the vote, or the map to dig into results by region.
-          Tap the button at the top of the page to cast your vote!
-        </div>
+        {IsLive ? LiveSubtitle : EndedSubtitle}
 
         <VoteShareMenorah />
 

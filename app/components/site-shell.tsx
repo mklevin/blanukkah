@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Navigation from "@/app/components/navigation";
+import { IsLive } from "./data/isLive";
 
 export default function SiteShell({
   children,
@@ -14,7 +15,7 @@ export default function SiteShell({
           <Link href="/" prefetch={false}>The Blue York Rhymes</Link>
         </div>
       </header>
-      <Navigation />
+      <Navigation isVotingLive={IsLive} />
 
       <div className="main-content">
         {children}

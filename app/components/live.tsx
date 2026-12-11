@@ -52,6 +52,10 @@ export default function LiveIndicator({
     return null;
   }
 
+  if (!isLive) {
+    return (<div/>);
+  }
+
   return (
     <div className="live-indicator">
       <span className="live-text">
@@ -59,7 +63,7 @@ export default function LiveIndicator({
       </span>
       <span className="last-updated">
         Last updated: {formatLastUpdated(data.lastUpdated)}
-      </span>
+      </span> 
     </div>
   );
 }

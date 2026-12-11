@@ -10,6 +10,7 @@ type VoteShareMenorahProps = {
   optionBName: string;
 };
 
+const SHARE_MAGNIFIER = 1.2;
 const OPTION_A_COLOR = "var(--map-option-a, #4e79a7)";
 const OPTION_B_COLOR = "var(--map-option-b, #f28e2b)";
 const TIE_COLOR = "var(--map-tie, #999999)";
@@ -170,7 +171,10 @@ export default function VoteShareMenorah() {
   const optionAShare =
     totalVotes > 0 ? optionATotal / totalVotes : 0.5;
 
-  const safeShare = Math.max(0, Math.min(1, optionAShare));
+  const baseSafeShare = Math.max(0, Math.min(1, optionAShare));
+  const safeShare = baseSafeShare < 0.5 
+    ? baseSafeShare / SHARE_MAGNIFIER 
+    : baseSafeShare > 0.5 ? baseSafeShare * SHARE_MAGNIFIER: baseSafeShare; 
 
   // 100% Option A = leftmost branch.
   // 100% Option B = rightmost branch.

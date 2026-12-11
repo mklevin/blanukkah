@@ -25,7 +25,13 @@ function NavLink({ href, text, prefetch=true }: NavLinkProps) {
   );
 }
 
-export default function Navigation() {
+export type NavigationProps = {
+  isVotingLive?: boolean
+}
+
+export default function Navigation({
+  isVotingLive = true
+}: NavigationProps) {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [isStuck, setIsStuck] = useState(false);
 
@@ -100,9 +106,9 @@ export default function Navigation() {
           <NavLink href="/faq/" text="FAQ" />
           <NavLink href="/credits/" text="Credits" />
 
-          <div className="vote-link">
-            <NavLink href="/vote/" text="VOTE NOW" />
-          </div>
+          {isVotingLive 
+            ? <div className="vote-link"><NavLink href="/vote/" text="VOTE NOW" /></div>
+          : ""}
         </div>
       </div>
     </>
