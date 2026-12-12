@@ -6,7 +6,7 @@ import MidwestRace from "@/app/components/races/midwest/midwest";
 import SouthRace from "@/app/components/races/south/south";
 import WestRace from "@/app/components/races/west/west";
 import Link from "next/link";
-import { IsLive } from "./components/data/isLive";
+import { isLive } from "./components/data/isLive";
 
 const LiveSubtitle = (
   <div className="subtext">
@@ -23,12 +23,14 @@ const EndedSubtitle = (
 )
 
 export default function Home() {
+  var isElectionLive = isLive();
+
   return (
     <div className="results">
       <div id="presidential">
-        <LiveIndicator isLive={IsLive} />
+        <LiveIndicator isLive={isElectionLive} />
         <h1>Hanukkah List Presidential Election</h1>
-        {IsLive ? LiveSubtitle : EndedSubtitle}
+        {isElectionLive ? LiveSubtitle : EndedSubtitle}
 
         <VoteShareMenorah />
 
