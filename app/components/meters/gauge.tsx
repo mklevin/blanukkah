@@ -20,6 +20,9 @@ const LABEL_RADIUS = 130;
 const TOSSUP_MIN = 3 / 7;
 const TOSSUP_MAX = 4 / 7;
 
+// increase to have gauges reflect vote leads more visibily
+const SHARE_MULTIPLIER = 1.1;
+
 const OPTION_A_COLOR = "var(--map-option-a, #4e79a7)";
 const OPTION_B_COLOR = "var(--map-option-b-text, #d36a01)";
 const TIE_COLOR = "var(--map-tie-text, #666666)";
@@ -98,8 +101,12 @@ export default function VoteShareGauge({
 
   const optionAShare =
     totalVotes > 0 ? optionATotal / totalVotes : 0.5;
+  
 
-  const safeShare = Math.max(0, Math.min(1, optionAShare));
+  const baseSafeShare = Math.max(0, Math.min(1, optionAShare));
+  const safeShare = baseSafeShare > 0.5 
+    ? baseSafeShare * SHARE_MULTIPLIER 
+    : baseSafeShare < 0.5 ? baseSafeShare / SHARE_MULTIPLIER : baseSafeShare;
   const targetRotation = 90 - safeShare * 180;
 
   const isTossup =
